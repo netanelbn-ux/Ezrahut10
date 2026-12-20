@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>הכנה למבחן באזרחות - יסודות לקיומה של מדינה (23/12)</title>
+    <style>
+        :root {
+            --primary-color: #be185d;
+            --secondary-color: #f472b6;
+            --accent-color: #f9a8d4;
+            --bg-color: #fff8fb;
+            --card-bg: #ffffff;
+            --text-color: #4a2035;
+            --border-color: #fce7f3;
+            --soft-pink-bg: #fdf2f8;
+            --softer-pink-bg: #fff5f9;
+            --success-bg: #dcfce7;
+            --success-text: #166534;
+            --error-bg: #fee2e2;
+            --error-text: #991b1b;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: linear-gradient(135deg, #f9a8d4, #fbcfe8);
+            color: #831843;
+            padding: 2.5rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 10px -1px rgba(244, 114, 182, 0.18);
+            border-bottom: 2px solid #f472b6;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.2rem;
+        }
+
+        header p {
+            margin: 0.5rem 0 0;
+            font-size: 1.1rem;
+            color: #9d174d;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Pure CSS Radio Tabs */
+        .tab-radio {
+            display: none;
+        }
+
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background-color: var(--card-bg);
+            color: var(--primary-color);
+            border: 2px solid var(--accent-color);
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            user-select: none;
+            box-shadow: 0 2px 4px rgba(244, 114, 182, 0.08);
+        }
+
+        .nav-btn:hover {
+            background-color: var(--soft-pink-bg);
+        }
+
+        #tab-cards:checked ~ .nav-tabs label[for="tab-cards"],
+        #tab-questions:checked ~ .nav-tabs label[for="tab-questions"],
+        #tab-quiz:checked ~ .nav-tabs label[for="tab-quiz"] {
+            background-color: var(--accent-color);
+            color: #831843;
+            border-color: var(--secondary-color);
+            box-shadow: 0 4px 8px rgba(244, 114, 182, 0.25);
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        #tab-cards:checked ~ #section-cards,
+        #tab-questions:checked ~ #section-questions,
+        #tab-quiz:checked ~ #section-quiz {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            padding: 1.5rem 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 12px rgba(244, 114, 182, 0.07);
+            border: 1px solid #fbcfe8;
+        }
+
+        h2 {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 0.5rem;
+            margin-top: 0;
+        }
+
+        h3 {
+            color: #db2777;
+            margin-top: 0;
+        }
+
+        .qa-item {
+            margin-bottom: 1.8rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #fce7f3;
+        }
+
+        .qa-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .question {
+            font-weight: bold;
+            font-size: 1.15rem;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .source-box {
+            background-color: var(--soft-pink-bg);
+            border-right: 4px solid var(--secondary-color);
+            padding: 0.9rem 1.2rem;
+            margin: 0.6rem 0 1rem;
+            border-radius: 6px;
+            color: #831843;
+        }
+
+        .chapter-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        .tag {
+            display: inline-block;
+            background-color: var(--soft-pink-bg);
+            color: var(--primary-color);
+            border: 1px solid #fbcfe8;
+            padding: 0.2rem 0.65rem;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            margin-left: 0.3rem;
+        }
+
+        .structure-list li {
+            margin-bottom: 0.45rem;
+        }
+
+        /* Table Styles */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 0.8rem;
+            background-color: #ffffff;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid #fbcfe8;
+        }
+
+        th, td {
+            padding: 0.7rem 1rem;
+            text-align: right;
+            border-bottom: 1px solid #fce7f3;
+        }
+
+        th {
+            background-color: var(--soft-pink-bg);
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        /* Quiz Styles */
+        .quiz-question {
+            margin-bottom: 1.5rem;
+            padding: 1.25rem;
+            background-color: var(--softer-pink-bg);
+            border-radius: 12px;
+            border: 1px solid #fce7f3;
+        }
+
+        .options label {
+            display: block;
+            padding: 0.65rem 1rem;
+            margin: 0.5rem 0;
+            background-color: white;
+            border: 1px solid #fbcfe8;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .options label:hover {
+            background-color: var(--soft-pink-bg);
+            border-color: var(--secondary-color);
+        }
+
+        .options input[type="radio"] {
+            margin-left: 0.6rem;
+            accent-color: var(--secondary-color);
+        }
+
+        .options label:has(input[value="correct"]:checked) {
+            background-color: var(--success-bg);
+            border-color: #16a34a;
+            color: var(--success-text);
+            font-weight: bold;
+        }
+
+        .options label:has(input[value="wrong"]:checked) {
+            background-color: var(--error-bg);
+            border-color: #dc2626;
+            color: var(--error-text);
+        }
+
+        details.answer-reveal {
+            margin-top: 0.85rem;
+        }
+
+        details.answer-reveal summary {
+            display: inline-block;
+            background-color: var(--soft-pink-bg);
+            color: var(--primary-color);
+            border: 1px solid #fbcfe8;
+            padding: 0.45rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.95rem;
+            list-style: none;
+            user-select: none;
+            transition: background-color 0.2s;
+        }
+
+        details.answer-reveal summary::-webkit-details-marker {
+            display: none;
+        }
+
+        details.answer-reveal summary:hover {
+            background-color: #fce7f3;
+        }
+
+        .reveal-box {
+            margin-top: 0.75rem;
+            padding: 0.9rem 1.1rem;
+            background-color: var(--soft-pink-bg);
+            border-right: 4px solid var(--secondary-color);
+            border-radius: 6px;
+            color: #9d174d;
+        }
+
+        textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 0.75rem;
+            border: 1px solid #fbcfe8;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+            margin-top: 0.5rem;
+            resize: vertical;
+            background-color: #ffffff;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 3px rgba(244, 114, 182, 0.2);
+        }
+
+        @media print {
+            .nav-tabs, details.answer-reveal summary {
+                display: none;
+            }
+            .section {
+                display: block !important;
+            }
+            details.answer-reveal .reveal-box {
+                display: block !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>מדריך הכנה למבחן באזרחות</h1>
+    <p>נושא: יסודות לקיומה של מדינה | מועד המבחן: 23/12 | כרטיסיות סיכום, שאלות חזרה ושאלון אינטראקטיבי</p>
+</header>
+
+<div class="container">
+    <!-- Pure CSS Radio Inputs for Tab Switching -->
+    <input type="radio" name="tabs" id="tab-cards" class="tab-radio" checked>
+    <input type="radio" name="tabs" id="tab-questions" class="tab-radio">
+    <input type="radio" name="tabs" id="tab-quiz" class="tab-radio">
+
+    <div class="nav-tabs">
+        <label for="tab-cards" class="nav-btn">1. כרטיסיות סיכום החומר</label>
+        <label for="tab-questions" class="nav-btn">2. שאלות החזרה (אירועים 6–7)</label>
+        <label for="tab-quiz" class="nav-btn">3. שאלון תרגול מסכם</label>
+    </div>
+
+    <!-- חלק 1: כרטיסיות סיכום החומר -->
+    <div id="section-cards" class="section">
+        <div class="chapter-grid">
+            <div class="card">
+                <h3>1. ריבונות (עצמאות)</h3>
+                <p><strong>הגדרה:</strong> אי-תלות של המדינה בשלטון זר, וסמכות בלעדית של המדינה לקבל החלטות ולשלוט בשטחה ובאוכלוסייתה.</p>
+                <ul class="structure-list">
+                    <li><span class="tag">ריבונות פנימית</span> סמכות המדינה לחוקק חוקים, לאכוף אותם, לשפוט ולנהל את ענייני הפנים של תושביה ללא הפרעה.</li>
+                    <li><span class="tag">ריבונות חיצונית</span> עצמאות המדינה מול מדינות אחרות – ניהול מדיניות חוץ, כריתת הסכמים ושמירה על עצמאותה מפני התערבות חיצונית.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>2. אוכלוסייה</h3>
+                <p><strong>הגדרה:</strong> קבוצת בני אדם החיים דרך קבע בשטח המדינה ומקבלים את סמכות שלטונה. האוכלוסייה כוללת את כלל האזרחים וכן תושבים זמניים/תושבי קבע.</p>
+                <p>אין חשיבות לגודל האוכלוסייה או למרכיביה (האם היא הומוגנית או מגוונת) כדי להיחשב למדינה.</p>
+            </div>
+
+            <div class="card">
+                <h3>3. הכרה בין-לאומית</h3>
+                <p><strong>הגדרה:</strong> הסכמה וקבלה של מדינות העולם (וארגונים בין-לאומיים כמו האו"ם) בזכות קיומה של המדינה כמדינה עצמאית וריבונית.</p>
+                <p><strong>דוגמה:</strong> כניסת מדינת ישראל לאו"ם (1949), כינון יחסים דיפלומטיים ופתיחת שגרירויות.</p>
+            </div>
+
+            <div class="card">
+                <h3>4. שטח (טריטוריה) – כולל שטח מדינת ישראל לאורך השנים</h3>
+                <p><strong>הגדרה:</strong> מרחב גיאוגרפי בעל גבולות מוגדרים וברורים שעליו חלה ריבונות המדינה.</p>
+                <p><strong>מרכיבי השטח של מדינה:</strong> <span class="tag">שטח יבשתי</span> (קרקע ומתחת לקרקע – אוצרות טבע), <span class="tag">שטח ימי</span> (מים טריטוריאליים עד 12 מייל ימי מהחוף), <span class="tag">שטח אווירי</span> (המרחב שמעל היבשה והמים).</p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>שנה / אירוע</th>
+                            <th>שינוי בשטח מדינת ישראל</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>1947 – תוכנית החלוקה</strong></td>
+                            <td>הצעת האו"ם לחלק את ארץ ישראל למדינה יהודית ולמדינה ערבית (ירושלים בשליטה בין-לאומית).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>1948–1949 – מלחמת העצמאות והקווים</strong></td>
+                            <td>קביעת גבולות הפסקת האש ("הקו הירוק") שכללו שטחים נוספים לעומת תוכנית החלוקה.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>1967 – מלחמת ששת הימים</strong></td>
+                            <td>ישראל תפסה את יהודה ושומרון, רצועת עזה, מזרח ירושלים, רמת הגולן וחצי האי סיני.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>1979–1982 – הסכם השלום עם מצרים</strong></td>
+                            <td>החזרת חצי האי סיני למצרים בתמורה להסכם שלום.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>1981 – חוק רמת הגולן</strong></td>
+                            <td>החלת המשפט, השיפוט והמינהל של ישראל על רמת הגולן (וכן על מזרח ירושלים ב-1967/1980).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>2005 – תוכנית ההתנתקות</strong></td>
+                            <td>פינוי היישובים והיציאה הצבאית מרצועת עזה.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card">
+                <h3>5. שלטון (כולל סוגי שלטון)</h3>
+                <p><strong>הגדרה:</strong> גוף מרכזי מוסמך המנהל את ענייני המדינה, קובע חוקים, אוכף אותם, גובה מיסים ומספק שירותים לאוכלוסייה (חינוך, בריאות, ביטחון ועוד).</p>
+                <ul class="structure-list">
+                    <li><span class="tag">שלטון דמוקרטי</span> השלטון נבחר על ידי העם בבחירות חופשיות, שומר על זכויות אדם, הפרדת רשויות ושלטון החוק.</li>
+                    <li><span class="tag">שלטון לא-דמוקרטי (דיקטטורי / אוטוקרטי)</span> השלטון מרוכז בידי אדם אחד או קבוצה קטנה (מונרכיה אבסולוטית, דיקטטורה צבאית, משטר טוטליטרי), ללא בחירות חופשיות ותוך הגבלת זכויות האזרח.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- חלק 2: שאלות החזרה המרכזיות -->
+    <div id="section-questions" class="section">
+        <div class="card">
+            <h2>שאלות החזרה (אירועים 6 ו-7) – פתרון לפי שלבי הבגרות/מבחן: ציין, הצג, הסבר</h2>
+
+            <div class="qa-item">
+                <div class="question">שאלה 6: הצעת החוק להגבלת תרומות מממשלות זרות לעמותות</div>
+                <div class="source-box">
+                    לפי הצעת חוק שהוצגה בכנסת, עמותות ישראליות לא יוכלו לקבל תרומות מממשלות זרות או שישלמו מס גבוה במיוחד על תרומות אלו. סביב הצעת החוק התעוררה סערה ציבורית. תומכי ההצעה טוענים כי בדרך זו ניתן למנוע ניסיון של מדינות זרות להתערב בנעשה בתוך המדינה ובהשפעה על מדיניותה. המתנגדים לה טוענים שיש להחיל את אותם התנאים גם על מימון מאזרחים או ארגונים זרים, שפעמים רבות נותרים חסויים.
+                    <br><strong>המשימה:</strong> ציינו והציגו את התנאי לקיום מדינה עליו מנסים להגן התומכים בהצעת החוק, לטענתם. הסבירו כיצד תנאי זה בא לידי ביטוי בקטע.
+                </div>
+                <ul class="structure-list">
+                    <li><strong>ציין:</strong> התנאי לקיום מדינה עליו מנסים להגן תומכי ההצעה הוא <strong>ריבונות</strong> (ובפרט אי-תלות / עצמאות של המדינה מפני התערבות חיצונית).</li>
+                    <li><strong>הצג:</strong> ריבונות היא אי-תלות של המדינה בשלטון זר, וסמכות בלעדית של המדינה לנהל את ענייני הפנים והחוץ שלה ולקבל החלטות בשטחה ללא התערבות או כפייה מצד מדינות אחרות.</li>
+                    <li><strong>הסבר (קישור לקטע):</strong> בקטע מצוין כי תומכי ההצעה טוענים שבאמצעות מניעת תרומות מממשלות זרות (או הטלת מס גבוה עליהן) ניתן <em>"למנוע ניסיון של מדינות זרות להתערב בנעשה בתוך המדינה ובהשפעה על מדיניותה"</em>. כך הם מבקשים לשמור על עצמאותה של מדינת ישראל ועל סמכותה הבלעדית לקבוע את מדיניותה ללא השפעה זרה.</li>
+                </ul>
+            </div>
+
+            <div class="qa-item">
+                <div class="question">שאלה 7: מאגר הגז הטבעי מול חופי ישראל</div>
+                <div class="source-box">
+                    מתחת לקרקעית הים, סמוך לאחד מחופי ישראל, התגלה מאגר גדול של גז טבעי. חברה אירופאית החלה בהכנות לקידוח גז במקום. בתגובה הודיע משרד התשתיות הישראלי, שמאחר והמאגר נמצא בתוך תחומי ישראל, הזכות לקדוח במקום ולהפיק גז מהמאגר תינתן לחברה ישראלית ולא לחברה מחו"ל.
+                    <br><strong>המשימה:</strong> ציינו והציגו תנאי אחד לקיום מדינה ריבונית שבא לידי ביטוי בהודעה של משרד התשתיות. הסבירו כיצד תנאי זה בא לידי ביטוי בקטע.
+                </div>
+                <p><strong>אפשרות א' (הכי ישירה ומומלצת – שטח / טריטוריה):</strong></p>
+                <ul class="structure-list">
+                    <li><strong>ציין:</strong> התנאי לקיום מדינה שבא לידי ביטוי הוא <strong>שטח (טריטוריה)</strong>.</li>
+                    <li><strong>הצג:</strong> שטח הוא מרחב גיאוגרפי בעל גבולות מוגדרים וברורים שעליו חלה ריבונות המדינה. השטח כולל את היבשה (ואת מה שמתחת לקרקע), את המים הטריטוריאליים (השטח הימי הסמוך לחוף) ואת המרחב האווירי.</li>
+                    <li><strong>הסבר (קישור לקטע):</strong> בקטע נאמר כי המאגר נמצא <em>"מתחת לקרקעית הים, סמוך לאחד מחופי ישראל"</em> ומשרד התשתיות מבהיר שהוא <em>"נמצא בתוך תחומי ישראל"</em>. כלומר, המדינה מממשת את זכותה על אוצרות הטבע הנמצאים בשטחה הימי והתת-קרקעי, ומונעת מחברה זרה לקדוח בו.</li>
+                </ul>
+                <p><strong>אפשרות ב' (נכונה גם כן – ריבונות):</strong></p>
+                <ul class="structure-list">
+                    <li><strong>ציין:</strong> <strong>ריבונות</strong>.</li>
+                    <li><strong>הצג:</strong> ריבונות היא סמכותה הבלעדית והעליונה של המדינה לשלוט בשטחה, לחוקק חוקים ולקבל החלטות ללא תלות בגורם זר.</li>
+                    <li><strong>הסבר (קישור לקטע):</strong> משרד התשתיות הישראלי מפעיל את סמכותו הבלעדית בשטח המדינה וקובע למי תינתן הזכות להפיק גז מהמאגר (לחברה ישראלית ולא לחברה האירופאית).</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- חלק 3: שאלון תרגול מסכם -->
+    <div id="section-quiz" class="section">
+        <div class="card">
+            <h2>שאלון תרגול מסכם (כלל החומר)</h2>
+            <p>בחרי תשובה בכל שאלה אמריקאית (תשובה נכונה תיצבע בירוק ותשובה שגויה באדום). לאחר מכן תוכלי לפתוח את ההסבר המלא בלחיצה על הכפתור שמתחת לכל שאלה.</p>
+
+            <h3>חלק 1: שאלות אמריקאיות</h3>
+
+            <div class="quiz-question">
+                <div class="question">1. מה מבין הבאים אינו נחשב לאחד מחמשת התנאים/יסודות לקיומה של מדינה?</div>
+                <div class="options">
+                    <label><input type="radio" name="q1" value="wrong"> א. ריבונות (עצמאות).</label>
+                    <label><input type="radio" name="q1" value="wrong"> ב. אוכלוסייה.</label>
+                    <label><input type="radio" name="q1" value="correct"> ג. שפה אחת משותפת לכל האזרחים.</label>
+                    <label><input type="radio" name="q1" value="wrong"> ד. הכרה בין-לאומית.</label>
+                </div>
+                <details class="answer-reveal">
+                    <summary>הצג הסבר ותשובה</summary>
+                    <div class="reveal-box">
+                        <strong>תשובה נכונה: ג'.</strong> מדינה יכולה להתקיים גם עם אוכלוסייה מגוונת ושפות רבות. חמשת היסודות הם: אוכלוסייה, שטח, שלטון, ריבונות והכרה בין-לאומית.
+                    </div>
+                </details>
+            </div>
+
+            <div class="quiz-question">
+                <div class="question">2. באיזו שנה החילה מדינת ישראל את החוק הישראלי (משפט, שיפוט ומינהל) על רמת הגולן?</div>
+                <div class="options">
+                    <label><input type="radio" name="q2" value="wrong"> א. 1948</label>
+                    <label><input type="radio" name="q2" value="wrong"> ב. 1967</label>
+                    <label><input type="radio" name="q2" value="correct"> ג. 1981</label>
+                    <label><input type="radio" name="q2" value="wrong"> ד. 2005</label>
+                </div>
+                <details class="answer-reveal">
+                    <summary>הצג הסבר ותשובה</summary>
+                    <div class="reveal-box">
+                        <strong>תשובה נכונה: ג'.</strong> רמת הגולן נכבשה במלחמת ששת הימים (1967), אך חוק רמת הגולן עבר בכנסת בשנת 1981.
+                    </div>
+                </details>
+            </div>
+
+            <div class="quiz-question">
+                <div class="question">3. מטוס קרב זר חדר לשמי מדינה ללא אישור, וחיל האוויר של המדינה הזניק מטוסים כדי להרחיקו. על איזה מרכיב של שטח המדינה שומרת הפעולה?</div>
+                <div class="options">
+                    <label><input type="radio" name="q3" value="correct"> א. שטח אווירי.</label>
+                    <label><input type="radio" name="q3" value="wrong"> ב. שטח ימי (מים טריטוריאליים).</label>
+                    <label><input type="radio" name="q3" value="wrong"> ג. שטח תת-קרקעי.</label>
+                    <label><input type="radio" name="q3" value="wrong"> ד. שטח יבשתי.</label>
+                </div>
+                <details class="answer-reveal">
+                    <summary>הצג הסבר ותשובה</summary>
+                    <div class="reveal-box">
+                        <strong>תשובה נכונה: א'.</strong> שטח המדינה כולל גם את המרחב האווירי שמעל היבשה והמים הטריטוריאליים שלה.
+                    </div>
+                </details>
+            </div>
+
+            <div class="quiz-question">
+                <div class="question">4. מה מאפיין שלטון לא-דמוקרטי (דיקטטורי / אוטוקרטי)?</div>
+                <div class="options">
+                    <label><input type="radio" name="q4" value="wrong"> א. הפרדת רשויות ובקרה על השלטון.</label>
+                    <label><input type="radio" name="q4" value="wrong"> ב. בחירות חופשיות ותחרותיות.</label>
+                    <label><input type="radio" name="q4" value="correct"> ג. ריכוז הסמכויות בידי אדם אחד או קבוצה מצומצמת והגבלת זכויות אדם.</label>
+                    <label><input type="radio" name="q4" value="wrong"> ד. שמירה על חופש הביטוי והעיתונות.</label>
+                </div>
+                <details class="answer-reveal">
+                    <summary>הצג הסבר ותשובה</summary>
+                    <div class="reveal-box">
+                        <strong>תשובה נכונה: ג'.</strong> במשטר לא-דמוקרטי אין חילופי שלטון דמוקרטיים והאזרחים אינם שותפים בקבלת ההחלטות.
+                    </div>
+                </details>
+            </div>
+
+            <h3>חלק 2: שאלות פתוחות לתרגול</h3>
+
+            <div class="quiz-question">
+                <div class="question">5. מהו ההבדל בין ריבונות פנימית לריבונות חיצונית? תני דוגמה אחת לכל סוג.</div>
+                <textarea rows="3" placeholder="כתבי כאן את תשובתך לתרגול..."></textarea>
+                <details class="answer-reveal">
+                    <summary>הצג תשובה מומלצת</summary>
+                    <div class="reveal-box">
+                        <strong>תשובה מומלצת:</strong> ריבונות פנימית היא סמכות המדינה לנהל את ענייני הפנים שלה (למשל: חקיקת חוקי תנועה וגביית מיסים). ריבונות חיצונית היא עצמאות המדינה מול מדינות אחרות (למשל: חתימה על הסכם שלום או החלטה על מדיניות חוץ ללא תלות במדינה זרה).
+                    </div>
+                </details>
+            </div>
+
+            <div class="quiz-question">
+                <div class="question">6. מדוע בודקים במבחן לא רק "לציין" את המושג אלא גם "להציג" ו"להסביר"? (טיפ למבחן!)</div>
+                <textarea rows="2" placeholder="כתבי כאן את תשובתך..."></textarea>
+                <details class="answer-reveal">
+                    <summary>הצג תשובה מומלצת</summary>
+                    <div class="reveal-box">
+                        <strong>תשובה מומלצת:</strong> באזרחות הניקוד מחולק לרוב לשלושה חלקים: 1. <strong>ציין</strong> (שם המושג בלבד), 2. <strong>הצג</strong> (הגדרה מדויקת מהמחברת), 3. <strong>הסבר</strong> (קישור ישיר לפרטים ולמילים המדויקות מתוך הקטע בשאלה).
+                    </div>
+                </details>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
